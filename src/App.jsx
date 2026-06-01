@@ -1,5 +1,6 @@
 import { useState , useEffect} from 'react'
 import './App.css'
+import TodoTable from './TodoTable';
 
 function App() {
   const [todos, setTodos] = useState(() => { 
@@ -167,103 +168,14 @@ function App() {
 
 
       <div className="todo-container">
-        {activeTab === "pending" && (
-          <div className="todo-table">
-          <table>
-            <thead>
-              <tr>
-                <th className="task-col">Task</th>
-                <th className="description-col">Description</th>
-                <th className="status-col">Status</th>
-                <th className= "complete-col">Complete</th>
-                <th className="delete-col">Delete</th>
-                <th className="edit-col">Edit</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {displayedTodos.length === 0 ? (
-                <tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "20px" }}>
-                    No pending todos found.
-                  </td>
-                </tr>
-              ) : (
-              displayedTodos.map((todo) => (
-                <tr key={todo.id}>
-                  <td>{todo.task}</td>
-                  <td>{todo.description}</td>
-                  <td>Pending</td>
-
-                  <td>
-                    <button onClick={() => completeToDo(todo.id)}>
-                      Complete
-                    </button>
-                  </td>
-
-                  <td>
-                    <button onClick={() => deleteToDo(todo.id)}>
-                      Delete
-                    </button>
-                  </td>
-                  <td>
-                    <button onClick={() => handleEditToDo(todo.id)}>
-                      Edit
-                    </button>
-                  </td>
-                </tr>
-              )))}
-            </tbody>
-          </table>
-          </div>
-
-          )}
-
-        
-        {activeTab === "completed" && (
-          <div className="todo-table">
-          <table>
-            <thead>
-              <tr>
-                <th className="task-col">Task</th>
-                <th className="description-col">Description</th>
-                <th className="status-col">Status</th>
-                <th className="delete-col">Delete</th>
-                <th className="edit-col">Edit</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {displayedTodos.length === 0 ? (
-                <tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "20px" }}>
-                    No completed todos found.
-                  </td>
-                </tr>
-              ) : (
-              displayedTodos.map((todo) => (
-                <tr key={todo.id}>
-                  <td>{todo.task}</td>
-                  <td>{todo.description}</td>
-                  <td>Completed</td>
-                  <td>
-                    <button onClick={() => deleteToDo(todo.id)}>
-                      Delete
-                    </button>
-                  </td>
-                  <td>
-                    <button onClick={() => handleEditToDo(todo.id)}>
-                      Edit
-                    </button>
-                  </td>
-                </tr>
-              )))}
-            </tbody>
-          </table>
-          </div>
-
-          )}
-      </div>
+        <TodoTable
+          todos={displayedTodos}
+          activeTab={activeTab}
+          onDelete={deleteToDo}
+          onComplete={completeToDo}
+          onEdit={handleEditToDo}
+        />
+           </div>
     </div>
   )
 }
