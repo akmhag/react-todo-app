@@ -229,6 +229,7 @@ function App() {
                 <th className="description-col">Description</th>
                 <th className="status-col">Status</th>
                 <th className="delete-col">Delete</th>
+                <th className="edit-col">Edit</th>
               </tr>
             </thead>
 
@@ -248,6 +249,11 @@ function App() {
                   <td>
                     <button onClick={() => deleteToDo(todo.id)}>
                       Delete
+                    </button>
+                  </td>
+                  <td>
+                    <button onClick={() => handleEditToDo(todo.id)}>
+                      Edit
                     </button>
                   </td>
                 </tr>
