@@ -2,6 +2,7 @@ import { useState , useEffect} from 'react'
 import './App.css'
 import TodoTable from './TodoTable';
 import TodoForm from './TodoForm';
+import FilterBar from './FilterBar';
 
 function App() {
   const [todos, setTodos] = useState(() => { 
@@ -131,30 +132,12 @@ function App() {
           cancelEdit={cancelEdit}
       />
 
-        <div className="tabs">
-          <label style={{ 
-            color: "green" , 
-            fontSize: "18px",
-            fontWeight: "bold",
-            marginRight: "10px"
-          }}>
-              Search:  </label>
-          <input type="text" placeholder="Search..." value={searchText} onChange={(e) => setSearchText(e.target.value)} style={{
-          padding: "8px",
-          width: "300px",
-          marginBottom: "15px",
-          marginRight: "10px",
-          borderRadius: "4px",
-          border: "1px solid #ccc",
-        }}/>
-          <button className={`tab-btn ${activeTab === "pending" ? "active-tab" : ""}`} onClick={() => setActiveTab("pending")}>
-            Pending
-          </button>
-
-          <button className={`tab-btn ${activeTab === "completed" ? "active-tab" : ""}`} onClick={() => setActiveTab("completed")}>
-            Completed
-          </button>
-        </div>
+        <FilterBar
+          searchText={searchText}
+          setSearchText={setSearchText}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
 
 
       <div className="todo-container">
