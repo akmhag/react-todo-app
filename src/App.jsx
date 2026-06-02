@@ -1,6 +1,7 @@
 import { useState , useEffect} from 'react'
 import './App.css'
 import TodoTable from './TodoTable';
+import TodoForm from './TodoForm';
 
 function App() {
   const [todos, setTodos] = useState(() => { 
@@ -106,40 +107,29 @@ function App() {
         todo.id !== id
     ));
   }
+  function cancelEdit() {
+    setTask("");
+    setDescription("");
+    setToggleButtonText(true);
+    setEditingId(null);
+  }
 
   return (
     <div className="App">
       <div>
         <h1>Todo List</h1>
       </div>
-      <div className="input-panel">
-        <label>Task</label>
-        <input name='taskName'
-          type="text"
-          placeholder="Task"
-          value={task}
-          onChange={(e) => setTask(e.target.value)} />
 
-        <label>Description</label>
-        <textarea name='taskDescription'
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}></textarea>
-
-        <button onClick={handleAddToDo} disabled={!task || task.trim() === '' || !description || description.trim() === ''}>
-          {buttonText}
-        </button>
-        {!toggleButtonText && (
-          <button onClick={() => {
-            setTask("");
-            setDescription("");
-            setToggleButtonText(true);
-            setEditingId(null);
-          }}>
-            Cancel
-          </button>
-        )}
-      </div>
+        <TodoForm
+          task={task}
+          description={description}
+          setTask={setTask}
+          setDescription={setDescription}
+          handleSubmit={handleAddToDo}
+          buttonText={buttonText}
+          editingId={editingId}
+          cancelEdit={cancelEdit}
+      />
 
         <div className="tabs">
           <label style={{ 
