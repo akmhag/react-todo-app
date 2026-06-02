@@ -3,12 +3,10 @@ import './App.css'
 import TodoTable from './TodoTable';
 import TodoForm from './TodoForm';
 import FilterBar from './FilterBar';
+import useLocalStorage from './hooks/useLocalStorage';
 
 function App() {
-  const [todos, setTodos] = useState(() => { 
-    const savedTodos = localStorage.getItem("todos");
-    return savedTodos ? JSON.parse(savedTodos) : [];
-  });
+  const [todos, setTodos] = useLocalStorage("todos", []);
   const [task, setTask] = useState("");
   const [description, setDescription] = useState("");
   const [activeTab, setActiveTab] = useState("pending");
@@ -39,12 +37,6 @@ function App() {
     todo.task.toLowerCase().includes(searchText.toLowerCase()) || 
     todo.description.toLowerCase().includes(searchText.toLowerCase())
   );
-
-  useEffect(() => {
-    localStorage.setItem(
-      "todos", 
-      JSON.stringify(todos));
-  }, [todos]);
 
   const pendingTodos = 
     todos.filter(
@@ -88,7 +80,7 @@ function App() {
   
     if (todoToEdit) {
       setToggleButtonText(false); // Change Add Todo button text to "Update Todo"
-      setTask(todoToEdit.task);
+      setTask(todoToEdit.task);// Pre-fill the task input with the existing task
       setDescription(todoToEdit.description);
       setEditingId(todoToEdit.id); // Store the ID of the todo being edited
     }    
@@ -122,8 +114,8 @@ function App() {
       </div>
 
         <TodoForm
-          task={task}
-          description={description}
+          task={task}//
+          description={description}// Pre-fill the description input with the existing description
           setTask={setTask}
           setDescription={setDescription}
           handleSubmit={handleAddToDo}
@@ -131,15 +123,12 @@ function App() {
           editingId={editingId}
           cancelEdit={cancelEdit}
       />
-
         <FilterBar
           searchText={searchText}
           setSearchText={setSearchText}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
         />
-
-
       <div className="todo-container">
         <TodoTable
           todos={displayedTodos}
