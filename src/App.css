@@ -82,7 +82,7 @@ table {
   background-color: lightblue;
   color: black;
   width: 100%;
-  table-layout: fixed;
+  min-width: 700px;
 }
 th, td {
   border: 1px solid #1e026b;
@@ -128,4 +128,12 @@ tr:nth-child(even) {
 .todo-table th:nth-child(6), .todo-table td:nth-child(6){
   width: 12.5%;
 }
-  
+  @media (max-width: 768px) {
+    .todo-table {
+      overflow-x: auto;
+    }
+
+    table {
+      min-width: 700px;
+    }
+  }
